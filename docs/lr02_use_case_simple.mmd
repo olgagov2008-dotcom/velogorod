@@ -1,0 +1,10 @@
+flowchart LR
+    client(["👤 Клиент"])
+    admin(["👤 Администратор"])
+    subgraph sys["Система «ВелоГород»"]
+        uc1(["Оформить прокат"])
+        uc2(["Завершить прокат"])
+    end
+    client --- uc1
+    admin --- uc1
+    admin --- uc2
