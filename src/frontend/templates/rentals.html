@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Прокаты{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>{{ 'Все прокаты' if current_role == 'admin' else 'Мои прокаты' }}</h1>
+  <a class="btn" href="/add_rental">Оформить прокат</a></div>
+<div class="table-wrap"><table>
+  <tr><th>№</th><th>Клиент</th><th>Велосипед</th><th>Дата</th><th>Часов</th><th>Сумма, ₽</th><th>Статус</th><th></th></tr>
+  {% for r in rentals %}
+  <tr><td>{{ r['id'] }}</td><td>{{ r['fio'] }}</td><td>{{ r['model'] }}</td><td>{{ r['start_date'] }}</td><td>{{ r['hours'] }}</td>
+    <td>{{ '%.2f'|format(r['total_sum']) }}</td>
+    <td><span class="badge {{ 'active' if r['status']=='Активен' else 'done' }}">{{ r['status'] }}</span></td>
+    <td><a class="btn small secondary" href="/rentals/{{ r['id'] }}">Открыть</a></td></tr>
+  {% else %}<tr><td colspan="8" class="muted">Прокатов пока нет</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

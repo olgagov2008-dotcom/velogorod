@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Велосипеды{% endblock %}
+{% block content %}
+<div class="toolbar"><h1>Велосипеды</h1>
+  {% if current_role == 'admin' %}<a class="btn" href="/add_bike">Добавить велосипед</a>{% endif %}</div>
+<div class="table-wrap"><table>
+  <tr><th>Модель</th><th>Тип</th><th>Цена, ₽/час</th><th>Статус</th>{% if current_role == 'admin' %}<th>Действия</th>{% endif %}</tr>
+  {% for b in bikes %}
+  <tr><td>{{ b['model'] }}</td><td>{{ b['bike_type'] }}</td><td>{{ '%.0f'|format(b['hourly_price']) }}</td>
+    <td><span class="badge {{ 'free' if b['status']=='Свободен' else ('busy' if b['status']=='В прокате' else 'service') }}">{{ b['status'] }}</span></td>
+    {% if current_role == 'admin' %}<td class="actions">
+      <a class="btn small secondary" href="/edit_bike/{{ b['id'] }}">Изменить</a>
+      <form method="POST" action="/delete_bike/{{ b['id'] }}" onsubmit="return confirm('Удалить велосипед {{ b['model'] }}?')">
+        <button class="btn small danger" type="submit">Удалить</button></form></td>{% endif %}
+  </tr>{% endfor %}
+</table></div>
+{% endblock %}

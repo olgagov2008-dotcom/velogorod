@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="narrow card">
+  <h1>Вход в систему</h1>
+  <form method="POST" class="stack">
+    <label for="login">Логин</label><input id="login" name="login" required>
+    <label for="password">Пароль</label><input id="password" name="password" type="password" required>
+    <p><button class="btn" type="submit">Войти</button></p>
+  </form>
+  <p class="muted">Нет аккаунта? <a href="/register">Зарегистрируйтесь</a></p>
+</div>
+{% endblock %}

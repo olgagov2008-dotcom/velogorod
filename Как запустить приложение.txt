@@ -1,0 +1,6 @@
+Что сделать
+1. Положить папку elogorod на рабочий стол, скопировать путь, Win+R далее CMD, далее cd скопированный путь 
+2. Установи: `python -m pip install --no-index --find-links wheels flask`
+3. Должно появиться «Successfully installed ... flask ...». Тогда запусти: `python src/backend/app.py`
+4. Окно не закрывай и открой в браузере http://127.0.0.1:5000
+

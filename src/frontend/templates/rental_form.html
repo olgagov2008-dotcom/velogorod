@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Оформить прокат{% endblock %}
+{% block content %}
+<div class="narrow card">
+  <h1>Оформление проката</h1>
+  <form method="POST" class="stack">
+    {% if is_admin %}
+    <label for="client_id">Клиент</label>
+    <select id="client_id" name="client_id" required>
+      <option value="">— выберите —</option>
+      {% for c in clients %}<option value="{{ c['id'] }}" {{ 'selected' if form.get('client_id') == c['id']|string }}>{{ c['fio'] }}</option>{% endfor %}
+    </select>{% endif %}
+    <label for="bike_id">Свободный велосипед</label>
+    <select id="bike_id" name="bike_id" required>
+      <option value="">— выберите —</option>
+      {% for b in bikes %}<option value="{{ b['id'] }}" {{ 'selected' if form.get('bike_id') == b['id']|string }}>{{ b['model'] }} — {{ '%.0f'|format(b['hourly_price']) }} ₽/час</option>{% endfor %}
+    </select>
+    <label for="start_date">Дата начала</label><input id="start_date" name="start_date" type="date" value="{{ form.get('start_date','') }}" required>
+    <label for="hours">Срок, часов (1–72)</label><input id="hours" name="hours" type="number" value="{{ form.get('hours','') }}" required>
+    <label for="deposit">Залог, ₽</label><input id="deposit" name="deposit" value="{{ form.get('deposit','0') }}">
+    <label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="2">{{ form.get('comment','') }}</textarea>
+    <p class="actions"><button class="btn" type="submit">Оформить прокат</button><a class="btn secondary" href="/rentals">Отмена</a></p>
+  </form>
+</div>
+{% endblock %}

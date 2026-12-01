@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Прокат №{{ rental['id'] }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Прокат №{{ rental['id'] }}</h1>
+  <dl>
+    <dt>Клиент</dt><dd>{{ rental['fio'] }}, {{ rental['phone'] }}</dd>
+    <dt>Велосипед</dt><dd>{{ rental['model'] }} ({{ '%.0f'|format(rental['hourly_price']) }} ₽/час)</dd>
+    <dt>Дата начала</dt><dd>{{ rental['start_date'] }}</dd>
+    <dt>Срок</dt><dd>{{ rental['hours'] }} ч</dd>
+    <dt>Залог</dt><dd>{{ '%.2f'|format(rental['deposit']) }} ₽</dd>
+    <dt>К оплате</dt><dd><b>{{ '%.2f'|format(rental['total_sum']) }} ₽</b></dd>
+    <dt>Статус</dt><dd><span class="badge {{ 'active' if rental['status']=='Активен' else 'done' }}">{{ rental['status'] }}</span></dd>
+    <dt>Комментарий</dt><dd>{{ rental['comment'] or '—' }}</dd>
+  </dl>
+  <div class="actions" style="margin-top:18px">
+    <a class="btn secondary" href="/rentals">← К списку</a>
+    {% if current_role == 'admin' %}
+      {% if rental['status'] == 'Активен' %}
+      <form method="POST" action="/rentals/{{ rental['id'] }}/finish"><button class="btn" type="submit">Завершить прокат</button></form>{% endif %}
+      <form method="POST" action="/rentals/{{ rental['id'] }}/delete" onsubmit="return confirm('Удалить прокат №{{ rental['id'] }}?')">
+        <button class="btn danger" type="submit">Удалить</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

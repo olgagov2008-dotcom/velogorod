@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="narrow card">
+  <h1>{{ title }}</h1>
+  <form method="POST" class="stack">
+    <label for="fio">ФИО</label><input id="fio" name="fio" value="{{ client['fio'] }}" required>
+    <label for="phone">Телефон</label><input id="phone" name="phone" value="{{ client['phone'] }}" placeholder="+7 900 000-00-00" required>
+    <p class="actions"><button class="btn" type="submit">Сохранить</button><a class="btn secondary" href="/clients">Отмена</a></p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="narrow card">
+  <h1>{{ title }}</h1>
+  <form method="POST" class="stack">
+    <label for="model">Модель</label><input id="model" name="model" value="{{ bike.get('model','') if bike.get else bike['model'] }}" required>
+    <label for="bike_type">Тип</label>
+    <select id="bike_type" name="bike_type">
+      {% for t in types %}<option {{ 'selected' if t == (bike.get('bike_type') if bike.get else bike['bike_type']) }}>{{ t }}</option>{% endfor %}
+    </select>
+    <label for="hourly_price">Цена за час, ₽</label>
+    <input id="hourly_price" name="hourly_price" value="{{ bike.get('hourly_price','') if bike.get else bike['hourly_price'] }}" required>
+    {% if statuses %}
+    <label for="status">Статус</label>
+    <select id="status" name="status">
+      {% for s in statuses %}<option {{ 'selected' if s == (bike.get('status') if bike.get else bike['status']) }}>{{ s }}</option>{% endfor %}
+    </select>{% endif %}
+    <p class="actions"><button class="btn" type="submit">Сохранить</button><a class="btn secondary" href="/bikes">Отмена</a></p>
+  </form>
+</div>
+{% endblock %}

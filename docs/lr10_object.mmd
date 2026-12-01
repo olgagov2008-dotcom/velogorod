@@ -1,0 +1,25 @@
+classDiagram
+    direction LR
+    class `иванов : Пользователь` {
+        login = "ivanov"
+        role = "client"
+    }
+    class `Иванов : Клиент` {
+        fio = "Иванов Иван Петрович"
+        phone = "+7 900 111-22-33"
+    }
+    class `Прокат2 : Прокат` {
+        startDate = "2026-11-25"
+        hours = 4
+        deposit = 1500
+        totalSum = 1000
+        status = "Активен"
+    }
+    class `Apache : Велосипед` {
+        model = "Forward Apache 29"
+        hourlyPrice = 250
+        status = "В прокате"
+    }
+    `Иванов : Клиент` -- `иванов : Пользователь` : имеет учётную запись
+    `Иванов : Клиент` -- `Прокат2 : Прокат` : оформил
+    `Apache : Велосипед` -- `Прокат2 : Прокат` : выдан в

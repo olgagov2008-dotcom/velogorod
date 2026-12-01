@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1>
+<div class="grid">
+  <div class="stat"><b>{{ stats.clients }}</b>клиентов</div>
+  <div class="stat"><b>{{ stats.bikes }}</b>велосипедов</div>
+  <div class="stat"><b>{{ stats.free_bikes }}</b>свободно сейчас</div>
+  <div class="stat"><b>{{ stats.active }}</b>активных прокатов</div>
+  <div class="stat"><b>{{ '%.0f'|format(stats.revenue) }} ₽</b>сумма всех прокатов</div>
+</div>
+{% endblock %}
